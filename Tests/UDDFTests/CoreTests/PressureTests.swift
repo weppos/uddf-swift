@@ -7,16 +7,16 @@ final class PressureTests: XCTestCase {
 
         XCTAssertEqual(pressure.pascals, 20_000_000)
         XCTAssertEqual(pressure.bar, 200.0)
-        XCTAssertEqual(pressure.psi, 2900.753615789382)
+        XCTAssertEqual(pressure.psi, 2900.754754604184, accuracy: 1e-9)
         XCTAssertEqual(pressure.atmospheres, 197.38465334320257)
     }
 
     func testPSIInitializer() {
         let pressure = Pressure(psi: 3000)
 
-        XCTAssertEqual(pressure.pascals, 20_684_280)
-        XCTAssertEqual(pressure.psi, 3000.0)
-        XCTAssertEqual(pressure.bar, 206.8428)
+        XCTAssertEqual(pressure.pascals, 20_684_271.879505084, accuracy: 1e-8)
+        XCTAssertEqual(pressure.psi, 3000.0, accuracy: 1e-9)
+        XCTAssertEqual(pressure.bar, 206.84271879505084, accuracy: 1e-9)
     }
 
     func testAtmospheresInitializer() {

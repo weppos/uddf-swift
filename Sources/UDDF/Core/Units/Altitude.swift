@@ -23,15 +23,14 @@ public struct Altitude: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Parameter feet: Altitude in feet above sea level
     public init(feet: Double) {
-        // 1 foot = 0.3048 meters
-        self.meters = feet * 0.3048
+        self.meters = feet * ConversionFactor.metersPerFoot
     }
 
     /// Altitude in feet
     ///
     /// - Unit: ft (feet above sea level)
     public var feet: Double {
-        meters / 0.3048
+        meters / ConversionFactor.metersPerFoot
     }
 
     // MARK: - Codable

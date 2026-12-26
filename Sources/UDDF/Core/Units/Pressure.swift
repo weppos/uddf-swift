@@ -31,8 +31,7 @@ public struct Pressure: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Parameter psi: Pressure in pounds per square inch (PSI)
     public init(psi: Double) {
-        // 1 PSI = 6894.76 Pa
-        self.pascals = psi * 6894.76
+        self.pascals = psi * ConversionFactor.pascalsPerPSI
     }
 
     /// Creates a pressure from atmospheres
@@ -54,7 +53,7 @@ public struct Pressure: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Unit: PSI
     public var psi: Double {
-        pascals / 6894.76
+        pascals / ConversionFactor.pascalsPerPSI
     }
 
     /// Pressure in atmospheres

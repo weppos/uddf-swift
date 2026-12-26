@@ -31,8 +31,7 @@ public struct Volume: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Parameter cubicFeet: Volume in cubic feet (ft³)
     public init(cubicFeet: Double) {
-        // 1 cubic foot = 0.0283168 m³
-        self.cubicMeters = cubicFeet * 0.0283168
+        self.cubicMeters = cubicFeet * ConversionFactor.cubicMetersPerCubicFoot
     }
 
     /// Volume in liters
@@ -46,7 +45,7 @@ public struct Volume: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Unit: ft³ (cubic feet)
     public var cubicFeet: Double {
-        cubicMeters / 0.0283168
+        cubicMeters / ConversionFactor.cubicMetersPerCubicFoot
     }
 
     // MARK: - Codable

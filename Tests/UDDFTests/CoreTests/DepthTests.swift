@@ -6,14 +6,15 @@ final class DepthTests: XCTestCase {
         let depth = Depth(meters: 10)
 
         XCTAssertEqual(depth.meters, 10.0)
-        XCTAssertEqual(depth.feet, 32.8084)
+        XCTAssertEqual(depth.feet, 32.80839895013123, accuracy: 1e-12)
     }
 
     func testFeetToMetersConversion() {
-        let depth = Depth(feet: 33)
+        let depth = Depth(feet: 40)
 
-        XCTAssertEqual(depth.feet, 33.0)
-        XCTAssertEqual(depth.meters, 10.05839967813121)
+        XCTAssertEqual(depth.meters, 12.192, accuracy: 1e-12)
+        XCTAssertEqual(depth.feet, 40.0, accuracy: 1e-12)
+        XCTAssertEqual(depth.meters, Altitude(feet: 40).meters)
     }
 
     func testComparable() {
