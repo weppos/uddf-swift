@@ -10,66 +10,15 @@ Thank you for your interest in contributing to UDDF Swift!
 4. Make your changes
 5. Run tests: `swift test`
 6. Build: `swift build`
-7. Commit using Conventional Commits format (see below)
+7. Commit your changes
 8. Push and create a pull request
 
-## Commit Message Guidelines
+## Commit Messages
 
-This project uses Conventional Commits](https://www.conventionalcommits.org/) specification for commit messages, with a capitalized description. Use the project-specific conventions below.
-
-### Format
-
-```text
-<type>(<scope>): <description>
-
-[optional body]
-
-[optional footer(s)]
-```
-
-### Type
-
-- **feat**: A new feature
-- **fix**: A bug fix
-- **chore**: Other changes that don't modify src or test files
-- **docs**: Documentation only changes
-- **style**: Code style changes (formatting, etc.)
-- **refactor**: Code change that neither fixes a bug nor adds a feature
-- **perf**: Performance improvement
-- **test**: Adding or updating tests
-- **build**: Changes to build system or external dependencies
-- **ci**: Changes to CI configuration files and scripts
-
-### Scope
-
-- **parser**: XML parsing
-- **writer**: XML writing
-- **validation**: Validation logic
-- **models**: Swift types/models
-- **core**: Core utilities (units, etc.)
-
-### Examples
-
-```text
-feat(parser): Add support for UDDF 3.3.0 format
-
-fix(validation): Allow missing generator names in real-world files
-
-docs: Update API examples in README
-
-refactor(core): Simplify depth unit conversions
-```
-
-### Breaking Changes
-
-Add `BREAKING CHANGE:` in the footer:
-
-```text
-feat(validation): Change validation return type
-
-BREAKING CHANGE: ValidationResult now uses Set instead of Array.
-Update code accessing result.errors accordingly.
-```
+- Write the subject line in the imperative and capitalize it. Do not add a trailing period.
+- Keep the subject line short. About 50 characters is a good target.
+- Add a body when the change needs context. Explain why you make the change.
+- Reference a related issue in the body.
 
 ## Project Structure
 
@@ -146,9 +95,8 @@ func testOceanicMissingGeneratorName() throws {
 1. Update documentation for API changes
 2. Add tests for new features or bug fixes
 3. Ensure all tests pass: `swift test`
-4. Use Conventional Commits format
-5. Provide clear PR description with context
-6. Reference related issues if applicable
+4. Provide clear PR description with context
+5. Reference related issues if applicable
 
 ## Code Style
 

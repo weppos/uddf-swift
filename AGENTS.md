@@ -16,7 +16,7 @@ UDDF Swift is a Swift library for parsing, validating, and writing Universal Div
 ## Key References
 
 - [README.md](README.md) - Library overview, features, usage examples, and API reference.
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Contribution guidelines, commit format, testing approach.
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Contribution guidelines, testing approach.
 - [tests/AGENTS.md](tests/AGENTS.md) - Test fixtures organization and integration testing guidelines
 - [docs/implementation.md](docs/implementation.md) - Implementation philosophy, design patterns, and technical decisions. **Update this file** when adding significant implementation caveats, design patterns, or architectural notes that future contributors should know.
 
@@ -38,7 +38,6 @@ Use warnings for recommended fields (like `generator.name`), errors for truly re
 
 ### Code Style Notes
 
-- Use Conventional Commits format (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-message-guidelines))
 - Follow Swift API Design Guidelines (see [CONTRIBUTING.md](CONTRIBUTING.md#code-style))
 - Use Swift's type system effectively (optionals, value types, etc.) (see [CONTRIBUTING.md](CONTRIBUTING.md#swift-specific-guidelines))
 - Do not include AI attribution in commit messages or code comments
