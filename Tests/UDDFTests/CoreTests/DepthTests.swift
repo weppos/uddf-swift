@@ -6,7 +6,7 @@ final class DepthTests: XCTestCase {
         let depth = Depth(meters: 10)
 
         XCTAssertEqual(depth.meters, 10.0)
-        XCTAssertEqual(depth.feet, 32.80839895)
+        XCTAssertEqual(depth.feet, 32.8083989501)
     }
 
     func testFeetToMetersConversion() {
@@ -27,6 +27,14 @@ final class DepthTests: XCTestCase {
             let value = Double(tenths) / 10
 
             XCTAssertEqual(Depth(feet: value).feet, value)
+        }
+    }
+
+    func testNativeValueSurvivesConversionBothWays() {
+        for step in 0...35_000 {
+            let value = Double(step) / 100
+
+            XCTAssertEqual(Depth(feet: Depth(meters: value).feet).meters, value)
         }
     }
 

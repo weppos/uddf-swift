@@ -53,14 +53,14 @@ public struct Pressure: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Unit: PSI
     public var psi: Double {
-        (pascals / ConversionFactor.pascalsPerPSI).rounded(decimals: 9)
+        (pascals / ConversionFactor.pascalsPerPSI).rounded(decimals: 10) { Pressure(psi: $0) == self }
     }
 
     /// Pressure in atmospheres
     ///
     /// - Unit: atm
     public var atmospheres: Double {
-        (pascals / 101_325).rounded(decimals: 9)
+        (pascals / 101_325).rounded(decimals: 12) { Pressure(atmospheres: $0) == self }
     }
 
     // MARK: - Codable

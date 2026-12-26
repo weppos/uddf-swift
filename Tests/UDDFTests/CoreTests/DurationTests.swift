@@ -31,6 +31,15 @@ final class DurationTests: XCTestCase {
         }
     }
 
+    func testNativeValueSurvivesConversionBothWays() {
+        for step in 0...100_000 {
+            let value = Double(step)
+
+            XCTAssertEqual(Duration(minutes: Duration(seconds: value).minutes).seconds, value)
+            XCTAssertEqual(Duration(hours: Duration(seconds: value).hours).seconds, value)
+        }
+    }
+
     func testComparable() {
         XCTAssertLessThan(Duration(minutes: 30), Duration(minutes: 45))
     }

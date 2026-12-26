@@ -41,6 +41,15 @@ final class TemperatureTests: XCTestCase {
         }
     }
 
+    func testNativeValueSurvivesConversionBothWays() {
+        for step in 20_000...35_000 {
+            let value = Double(step) / 100
+
+            XCTAssertEqual(Temperature(celsius: Temperature(kelvin: value).celsius).kelvin, value)
+            XCTAssertEqual(Temperature(fahrenheit: Temperature(kelvin: value).fahrenheit).kelvin, value)
+        }
+    }
+
     func testComparable() {
         XCTAssertLessThan(Temperature(celsius: 10), Temperature(celsius: 20))
     }

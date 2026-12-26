@@ -45,10 +45,13 @@ When XML is pretty-printed, XMLCoder may expose the intrinsic text as whitespace
 
 Each unit type stores one `Double` in the UDDF unit (Pa, K, m, m³, s). The native-unit initializers, decoding, and encoding never round, so parse and write stay lossless. A conversion rounds its result with the internal `Double.rounded(decimals:)` helper, which removes binary floating point noise such as `305.84999999999997`.
 
-The decimals are not a precision policy: they sit far below any sensor, and a caller that wants sensor-level precision rounds the value itself. They follow two limits:
+The decimals are not a precision policy: they sit far below any sensor, and a caller that wants sensor-level precision rounds the value itself. They follow three limits:
 
 - A `Double` holds exact integers only up to 2^53, so `value * 10^decimals` must stay below that limit for realistic values. The helper returns a larger value unchanged.
-- The rounding error of the stored value must not show in a getter. Feet and Fahrenheit therefore use 8 decimals while meters and kelvin use 9; with 9 decimals, `Temperature(fahrenheit: 100.1).fahrenheit` gives `100.099999999`.
+- The rounding error of the stored value must not show in a getter. With 9 decimals, `Temperature(fahrenheit: 100.1).fahrenheit` gives `100.099999999`, so Fahrenheit uses 8.
+- The rounding error of a getter must not show when the caller passes the value back to the initializer. With 8 decimals in the `feet` getter, `Depth(feet: Depth(meters: 0.4).feet).meters` gives `0.400000001`, so feet use 10. The error grows with the factor, so minutes use 11 and hours use 13.
+
+For PSI, atmospheres, and cubic feet, no single number of decimals meets all the limits. Their getters return 6 decimals when that value converts back to the stored value exactly, and more decimals otherwise.
 
 Cubic meters use 12 decimals because one cubic foot has exactly 12, so whole cubic feet stay exact.
 

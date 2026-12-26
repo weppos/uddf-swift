@@ -15,4 +15,12 @@ extension Double {
         // The addition changes -0.0 to 0.0.
         return scaled.rounded() / scale + 0
     }
+
+    /// Rounds to 6 decimals when the result converts back exactly, and to the given decimals otherwise
+    ///
+    /// For some factors, no single number of decimals keeps short values in both units.
+    func rounded(decimals: Int, convertsBack: (Double) -> Bool) -> Double {
+        let short = rounded(decimals: 6)
+        return convertsBack(short) ? short : rounded(decimals: decimals)
+    }
 }

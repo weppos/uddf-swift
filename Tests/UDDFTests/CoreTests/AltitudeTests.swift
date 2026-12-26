@@ -6,7 +6,7 @@ final class AltitudeTests: XCTestCase {
         let altitude = Altitude(meters: 1000)
 
         XCTAssertEqual(altitude.meters, 1000.0)
-        XCTAssertEqual(altitude.feet, 3280.83989501)
+        XCTAssertEqual(altitude.feet, 3280.8398950131)
     }
 
     func testFeetToMetersConversion() {
@@ -26,6 +26,14 @@ final class AltitudeTests: XCTestCase {
             let value = Double(tenths) / 10
 
             XCTAssertEqual(Altitude(feet: value).feet, value)
+        }
+    }
+
+    func testNativeValueSurvivesConversionBothWays() {
+        for step in -1_000...90_000 {
+            let value = Double(step) / 10
+
+            XCTAssertEqual(Altitude(feet: Altitude(meters: value).feet).meters, value)
         }
     }
 

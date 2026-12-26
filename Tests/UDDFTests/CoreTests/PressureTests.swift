@@ -7,8 +7,8 @@ final class PressureTests: XCTestCase {
 
         XCTAssertEqual(pressure.pascals, 20_000_000)
         XCTAssertEqual(pressure.bar, 200.0)
-        XCTAssertEqual(pressure.psi, 2900.754754604)
-        XCTAssertEqual(pressure.atmospheres, 197.384653343)
+        XCTAssertEqual(pressure.psi, 2900.7547546042)
+        XCTAssertEqual(pressure.atmospheres, 197.384653343203)
     }
 
     func testPSIInitializer() {
@@ -44,6 +44,16 @@ final class PressureTests: XCTestCase {
             XCTAssertEqual(Pressure(bar: value).bar, value)
             XCTAssertEqual(Pressure(psi: value).psi, value)
             XCTAssertEqual(Pressure(atmospheres: value).atmospheres, value)
+        }
+    }
+
+    func testNativeValueSurvivesConversionBothWays() {
+        for step in 0...40_000 {
+            let value = Double(step) * 1_000
+
+            XCTAssertEqual(Pressure(bar: Pressure(pascals: value).bar).pascals, value)
+            XCTAssertEqual(Pressure(psi: Pressure(pascals: value).psi).pascals, value)
+            XCTAssertEqual(Pressure(atmospheres: Pressure(pascals: value).atmospheres).pascals, value)
         }
     }
 
