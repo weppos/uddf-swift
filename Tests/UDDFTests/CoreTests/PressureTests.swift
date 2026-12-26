@@ -51,15 +51,7 @@ final class PressureTests: XCTestCase {
         XCTAssertLessThan(Pressure(bar: 50), Pressure(bar: 200))
     }
 
-    func testCodableRoundTrip() throws {
-        let pressure = Pressure(bar: 232)
-        let data = try JSONEncoder().encode(pressure)
-        let decoded = try JSONDecoder().decode(Pressure.self, from: data)
-
-        XCTAssertEqual(decoded.pascals, pressure.pascals)
-    }
-
-    func testNativeValueSurvivesRoundTripUnchanged() throws {
+    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
         let value = 55000.00000000001
         let original = Pressure(pascals: value)
         let decoded = try JSONDecoder().decode(Pressure.self, from: JSONEncoder().encode(original))

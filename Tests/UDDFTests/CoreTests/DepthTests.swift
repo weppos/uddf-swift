@@ -34,15 +34,7 @@ final class DepthTests: XCTestCase {
         XCTAssertLessThan(Depth(meters: 5), Depth(meters: 10))
     }
 
-    func testCodableRoundTrip() throws {
-        let depth = Depth(meters: 15.5)
-        let data = try JSONEncoder().encode(depth)
-        let decoded = try JSONDecoder().decode(Depth.self, from: data)
-
-        XCTAssertEqual(decoded.meters, depth.meters)
-    }
-
-    func testNativeValueSurvivesRoundTripUnchanged() throws {
+    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
         let value = 12.191999609856012
         let original = Depth(meters: value)
         let decoded = try JSONDecoder().decode(Depth.self, from: JSONEncoder().encode(original))

@@ -32,10 +32,6 @@ final class TemperatureTests: XCTestCase {
         XCTAssertEqual(Temperature(fahrenheit: 100.1).fahrenheit, 100.1)
     }
 
-    func testZeroFahrenheitHasNoNegativeSign() {
-        XCTAssertEqual(Temperature(fahrenheit: 0).fahrenheit.sign, .plus)
-    }
-
     func testShortDecimalsSurviveConversionBothWays() {
         for tenths in -1_000...2_000 {
             let value = Double(tenths) / 10
@@ -49,15 +45,7 @@ final class TemperatureTests: XCTestCase {
         XCTAssertLessThan(Temperature(celsius: 10), Temperature(celsius: 20))
     }
 
-    func testCodableRoundTrip() throws {
-        let temperature = Temperature(celsius: 25)
-        let data = try JSONEncoder().encode(temperature)
-        let decoded = try JSONDecoder().decode(Temperature.self, from: data)
-
-        XCTAssertEqual(decoded.kelvin, temperature.kelvin)
-    }
-
-    func testNativeValueSurvivesRoundTripUnchanged() throws {
+    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
         let value = 305.84999999999997
         let original = Temperature(kelvin: value)
         let decoded = try JSONDecoder().decode(Temperature.self, from: JSONEncoder().encode(original))

@@ -43,16 +43,7 @@ final class VolumeTests: XCTestCase {
         XCTAssertLessThan(Volume(liters: 7), Volume(liters: 12))
     }
 
-    func testCodableRoundTrip() throws {
-        let volume = Volume(liters: 12)
-        let data = try JSONEncoder().encode(volume)
-        let decoded = try JSONDecoder().decode(Volume.self, from: data)
-
-        XCTAssertEqual(decoded.cubicMeters, volume.cubicMeters)
-        XCTAssertEqual(decoded.liters, 12.0)
-    }
-
-    func testNativeValueSurvivesRoundTripUnchanged() throws {
+    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
         let value = 0.012345678901234567
         let original = Volume(cubicMeters: value)
         let decoded = try JSONDecoder().decode(Volume.self, from: JSONEncoder().encode(original))

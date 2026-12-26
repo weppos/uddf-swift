@@ -33,15 +33,7 @@ final class AltitudeTests: XCTestCase {
         XCTAssertLessThan(Altitude(meters: 500), Altitude(meters: 1500))
     }
 
-    func testCodableRoundTrip() throws {
-        let altitude = Altitude(meters: 1200)
-        let data = try JSONEncoder().encode(altitude)
-        let decoded = try JSONDecoder().decode(Altitude.self, from: data)
-
-        XCTAssertEqual(decoded.meters, altitude.meters)
-    }
-
-    func testNativeValueSurvivesRoundTripUnchanged() throws {
+    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
         let value = 1234.5678901234567
         let original = Altitude(meters: value)
         let decoded = try JSONDecoder().decode(Altitude.self, from: JSONEncoder().encode(original))

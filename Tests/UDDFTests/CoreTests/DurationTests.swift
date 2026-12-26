@@ -41,15 +41,7 @@ final class DurationTests: XCTestCase {
         XCTAssertEqual(Duration(hours: 1.5).description, "1.5h")
     }
 
-    func testCodableRoundTrip() throws {
-        let duration = Duration(minutes: 42)
-        let data = try JSONEncoder().encode(duration)
-        let decoded = try JSONDecoder().decode(Duration.self, from: data)
-
-        XCTAssertEqual(decoded.seconds, duration.seconds)
-    }
-
-    func testNativeValueSurvivesRoundTripUnchanged() throws {
+    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
         let value = 1234.5678901234567
         let original = Duration(seconds: value)
         let decoded = try JSONDecoder().decode(Duration.self, from: JSONEncoder().encode(original))

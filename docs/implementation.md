@@ -50,18 +50,7 @@ The decimals are not a precision policy: they sit far below any sensor, and a ca
 - A `Double` holds exact integers only up to 2^53, so `value * 10^decimals` must stay below that limit for realistic values. The helper returns a larger value unchanged.
 - The rounding error of the stored value must not show in a getter. Feet and Fahrenheit therefore use 8 decimals while meters and kelvin use 9; with 9 decimals, `Temperature(fahrenheit: 100.1).fahrenheit` gives `100.099999999`.
 
-| Unit | Decimals |
-|------|----------|
-| Pa | 6 |
-| bar | 11 |
-| PSI, atm | 9 |
-| K, °C | 9 |
-| °F | 8 |
-| m | 9 |
-| ft | 8 |
-| m³ | 12 |
-| L, ft³ | 9 |
-| s, min, h | 9 |
+Cubic meters use 12 decimals because one cubic foot has exactly 12, so whole cubic feet stay exact.
 
 ## UDDF Specification Inconsistencies
 

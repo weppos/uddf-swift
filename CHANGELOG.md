@@ -6,11 +6,10 @@
 
 - Require XMLCoder 0.18.2 or later. Its native single-line pretty-printing of intrinsic-value elements (e.g. `<tankpressure ref="backgas">17000000.0</tankpressure>`) replaces the writer's previous output post-processing, which is now removed.
 - Use the exact definitions of the foot (0.3048 m), the cubic foot (0.028316846592 m³), and PSI (6894.757293168361 Pa). Conversions to and from `Depth.feet`, `Volume.cubicFeet`, and `Pressure.psi` change slightly: for example, `Depth(feet: 40).meters` is now `12.192` instead of `12.191999609856012`, and `Pressure(psi: 3000).pascals` is now `20684271.879505` instead of `20684280.0`.
-- Round the result of every unit conversion far below sensor precision. Values such as `Depth(meters: 10).feet` now carry at most 8 decimals.
 
 ### Fixed
 
-- Remove binary floating point noise from unit conversions. For example, `Temperature(celsius: 32.7).kelvin` is now `305.85` instead of `305.84999999999997`. Values given in the UDDF unit, and values that are parsed or written, stay exactly as given.
+- Remove binary floating point noise from unit conversions by rounding each result far below sensor precision. For example, `Temperature(celsius: 32.7).kelvin` is now `305.85` instead of `305.84999999999997`. Values given in the UDDF unit, and values that are parsed or written, stay exactly as given.
 
 ## 0.12.0 - 2026-06-06
 
