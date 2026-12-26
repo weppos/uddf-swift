@@ -38,15 +38,14 @@ public struct Volume: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Unit: L (liters)
     public var liters: Double {
-        (cubicMeters * 1000).rounded(decimals: 9)
+        cubicMeters * 1000
     }
 
     /// Volume in cubic feet
     ///
     /// - Unit: ft³ (cubic feet)
     public var cubicFeet: Double {
-        (cubicMeters / ConversionFactor.cubicMetersPerCubicFoot)
-            .rounded(decimals: 11) { Volume(cubicFeet: $0) == self }
+        cubicMeters / ConversionFactor.cubicMetersPerCubicFoot
     }
 
     // MARK: - Codable

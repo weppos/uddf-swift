@@ -22,12 +22,12 @@ final class DurationTests: XCTestCase {
         XCTAssertEqual(Duration(hours: 0.55).seconds, 1980.0)
     }
 
-    func testShortDecimalsSurviveConversionBothWays() {
+    func testInitializersStoreValuesWithoutNoise() {
         for tenths in 0...10_000 {
             let value = Double(tenths) / 10
 
-            XCTAssertEqual(Duration(minutes: value).minutes, value)
-            XCTAssertEqual(Duration(hours: value).hours, value)
+            XCTAssertEqual(Duration(minutes: value).seconds, Double(tenths * 6))
+            XCTAssertEqual(Duration(hours: value).seconds, Double(tenths * 360))
         }
     }
 

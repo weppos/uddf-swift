@@ -6,7 +6,7 @@ final class AltitudeTests: XCTestCase {
         let altitude = Altitude(meters: 1000)
 
         XCTAssertEqual(altitude.meters, 1000.0)
-        XCTAssertEqual(altitude.feet, 3280.8398950131)
+        XCTAssertEqual(altitude.feet, 3280.839895013, accuracy: 1e-9)
     }
 
     func testFeetToMetersConversion() {
@@ -18,14 +18,13 @@ final class AltitudeTests: XCTestCase {
 
     func testConversionRemovesFloatingPointNoise() {
         XCTAssertEqual(Altitude(feet: 1.1).meters, 0.33528)
-        XCTAssertEqual(Altitude(meters: 0.9144).feet, 3.0)
     }
 
-    func testShortDecimalsSurviveConversionBothWays() {
+    func testInitializersStoreValuesWithoutNoise() {
         for tenths in -1_000...300_000 {
             let value = Double(tenths) / 10
 
-            XCTAssertEqual(Altitude(feet: value).feet, value)
+            XCTAssertEqual(Altitude(feet: value).meters, Double(tenths * 3048) / 100_000)
         }
     }
 

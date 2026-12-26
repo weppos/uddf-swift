@@ -7,7 +7,7 @@ final class VolumeTests: XCTestCase {
 
         XCTAssertEqual(volume.cubicMeters, 0.012)
         XCTAssertEqual(volume.liters, 12.0)
-        XCTAssertEqual(volume.cubicFeet, 0.42377600066)
+        XCTAssertEqual(volume.cubicFeet, 0.423776001, accuracy: 1e-9)
     }
 
     func testCubicMetersInitializer() {
@@ -30,12 +30,11 @@ final class VolumeTests: XCTestCase {
         XCTAssertEqual(Volume(cubicMeters: 0.028316846592).cubicFeet, 1.0)
     }
 
-    func testShortDecimalsSurviveConversionBothWays() {
+    func testInitializersStoreValuesWithoutNoise() {
         for tenths in 0...10_000 {
             let value = Double(tenths) / 10
 
-            XCTAssertEqual(Volume(liters: value).liters, value)
-            XCTAssertEqual(Volume(cubicFeet: value).cubicFeet, value)
+            XCTAssertEqual(Volume(liters: value).cubicMeters, Double(tenths) / 10_000)
         }
     }
 

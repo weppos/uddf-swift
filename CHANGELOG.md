@@ -9,7 +9,7 @@
 
 ### Fixed
 
-- Remove binary floating point noise from unit conversions by rounding each result far below sensor precision. For example, `Temperature(celsius: 32.7).kelvin` is now `305.85` instead of `305.84999999999997`. Values given in the UDDF unit, and values that are parsed or written, stay exactly as given.
+- Remove binary floating point noise from values that a unit initializer converts, by rounding them far below sensor precision. For example, `Temperature(celsius: 32.7).kelvin` is now `305.85` instead of `305.84999999999997`. Values given in the UDDF unit, and values that are parsed or written, stay exactly as given.
 
 ## 0.12.0 - 2026-06-06
 

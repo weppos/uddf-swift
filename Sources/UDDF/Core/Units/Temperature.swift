@@ -22,12 +22,12 @@ public struct Temperature: Codable, Equatable, Hashable, Sendable {
 
     /// Temperature in Celsius
     public var celsius: Double {
-        (kelvin - 273.15).rounded(decimals: 9)
+        kelvin - 273.15
     }
 
     /// Temperature in Fahrenheit
     public var fahrenheit: Double {
-        ((kelvin - 273.15) * 9/5 + 32).rounded(decimals: 8)
+        (kelvin - 273.15) * 9/5 + 32
     }
 
     // MARK: - Codable

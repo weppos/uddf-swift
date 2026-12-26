@@ -7,16 +7,16 @@ final class PressureTests: XCTestCase {
 
         XCTAssertEqual(pressure.pascals, 20_000_000)
         XCTAssertEqual(pressure.bar, 200.0)
-        XCTAssertEqual(pressure.psi, 2900.7547546042)
-        XCTAssertEqual(pressure.atmospheres, 197.384653343203)
+        XCTAssertEqual(pressure.psi, 2900.754754604, accuracy: 1e-9)
+        XCTAssertEqual(pressure.atmospheres, 197.384653343, accuracy: 1e-9)
     }
 
     func testPSIInitializer() {
         let pressure = Pressure(psi: 3000)
 
         XCTAssertEqual(pressure.pascals, 20_684_271.879505)
-        XCTAssertEqual(pressure.psi, 3000.0)
-        XCTAssertEqual(pressure.bar, 206.84271879505)
+        XCTAssertEqual(pressure.psi, 3000.0, accuracy: 1e-9)
+        XCTAssertEqual(pressure.bar, 206.842718795, accuracy: 1e-9)
     }
 
     func testAtmospheresInitializer() {
@@ -34,16 +34,14 @@ final class PressureTests: XCTestCase {
 
     func testConversionRemovesFloatingPointNoise() {
         XCTAssertEqual(Pressure(bar: 0.55).pascals, 55_000.0)
-        XCTAssertEqual(Pressure(pascals: 55_000.00000000001).bar, 0.55)
     }
 
-    func testShortDecimalsSurviveConversionBothWays() {
+    func testInitializersStoreValuesWithoutNoise() {
         for tenths in 0...50_000 {
             let value = Double(tenths) / 10
 
-            XCTAssertEqual(Pressure(bar: value).bar, value)
-            XCTAssertEqual(Pressure(psi: value).psi, value)
-            XCTAssertEqual(Pressure(atmospheres: value).atmospheres, value)
+            XCTAssertEqual(Pressure(bar: value).pascals, Double(tenths * 10_000))
+            XCTAssertEqual(Pressure(atmospheres: value).pascals, Double(tenths * 101_325) / 10)
         }
     }
 

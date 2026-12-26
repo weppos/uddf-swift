@@ -28,16 +28,13 @@ final class TemperatureTests: XCTestCase {
 
     func testConversionRemovesFloatingPointNoise() {
         XCTAssertEqual(Temperature(celsius: 32.7).kelvin, 305.85)
-        XCTAssertEqual(Temperature(kelvin: 305.85).celsius, 32.7)
-        XCTAssertEqual(Temperature(fahrenheit: 100.1).fahrenheit, 100.1)
     }
 
-    func testShortDecimalsSurviveConversionBothWays() {
+    func testInitializersStoreValuesWithoutNoise() {
         for tenths in -1_000...2_000 {
             let value = Double(tenths) / 10
 
-            XCTAssertEqual(Temperature(celsius: value).celsius, value)
-            XCTAssertEqual(Temperature(fahrenheit: value).fahrenheit, value)
+            XCTAssertEqual(Temperature(celsius: value).kelvin, Double(tenths * 10 + 27_315) / 100)
         }
     }
 

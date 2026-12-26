@@ -46,21 +46,21 @@ public struct Pressure: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Unit: bar
     public var bar: Double {
-        (pascals / 100_000).rounded(decimals: 11)
+        pascals / 100_000
     }
 
     /// Pressure in PSI (pounds per square inch)
     ///
     /// - Unit: PSI
     public var psi: Double {
-        (pascals / ConversionFactor.pascalsPerPSI).rounded(decimals: 10) { Pressure(psi: $0) == self }
+        pascals / ConversionFactor.pascalsPerPSI
     }
 
     /// Pressure in atmospheres
     ///
     /// - Unit: atm
     public var atmospheres: Double {
-        (pascals / 101_325).rounded(decimals: 12) { Pressure(atmospheres: $0) == self }
+        pascals / 101_325
     }
 
     // MARK: - Codable

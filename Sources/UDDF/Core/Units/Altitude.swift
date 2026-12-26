@@ -30,7 +30,7 @@ public struct Altitude: Codable, Equatable, Hashable, Sendable {
     ///
     /// - Unit: ft (feet above sea level)
     public var feet: Double {
-        (meters / ConversionFactor.metersPerFoot).rounded(decimals: 10)
+        meters / ConversionFactor.metersPerFoot
     }
 
     // MARK: - Codable

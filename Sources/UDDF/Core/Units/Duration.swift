@@ -22,12 +22,12 @@ public struct Duration: Codable, Equatable, Hashable, Sendable {
 
     /// Duration in minutes
     public var minutes: Double {
-        (seconds / 60).rounded(decimals: 11)
+        seconds / 60
     }
 
     /// Duration in hours
     public var hours: Double {
-        (seconds / 3600).rounded(decimals: 13)
+        seconds / 3600
     }
 
     // MARK: - Codable
