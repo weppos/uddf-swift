@@ -18,6 +18,19 @@ final class DurationTests: XCTestCase {
         XCTAssertEqual(duration.seconds, 5400.0)
     }
 
+    func testConversionRemovesFloatingPointNoise() {
+        XCTAssertEqual(Duration(hours: 0.55).seconds, 1980.0)
+    }
+
+    func testShortDecimalsSurviveConversionBothWays() {
+        for tenths in 0...10_000 {
+            let value = Double(tenths) / 10
+
+            XCTAssertEqual(Duration(minutes: value).minutes, value)
+            XCTAssertEqual(Duration(hours: value).hours, value)
+        }
+    }
+
     func testComparable() {
         XCTAssertLessThan(Duration(minutes: 30), Duration(minutes: 45))
     }
@@ -34,5 +47,14 @@ final class DurationTests: XCTestCase {
         let decoded = try JSONDecoder().decode(Duration.self, from: data)
 
         XCTAssertEqual(decoded.seconds, duration.seconds)
+    }
+
+    func testNativeValueSurvivesRoundTripUnchanged() throws {
+        let value = 1234.5678901234567
+        let original = Duration(seconds: value)
+        let decoded = try JSONDecoder().decode(Duration.self, from: JSONEncoder().encode(original))
+
+        XCTAssertEqual(original.seconds, value)
+        XCTAssertEqual(decoded.seconds, value)
     }
 }

@@ -41,6 +41,28 @@ Where the XSD marks such an attribute `use="required"` (`batterychargecondition/
 
 When XML is pretty-printed, XMLCoder may expose the intrinsic text as whitespace-padded fragments during decode. The shared `decodeTrimmedIntrinsicValue(forKey:)` helper ignores that formatting whitespace for the scalar content of these elements: numeric values (e.g. `<measuredpo2>`) and short token text (e.g. the `<alarm>` category). Genuinely free-form prose (for example `<para>` inside `<notes>`) does not route through this helper and keeps the parser's global `trimValueWhitespaces = false` behavior.
 
+## Unit Conversions
+
+Each unit type stores one `Double` in the UDDF unit (Pa, K, m, m³, s). The native-unit initializers, decoding, and encoding never round, so parse and write stay lossless. A conversion rounds its result with the internal `Double.rounded(decimals:)` helper, which removes binary floating point noise such as `305.84999999999997`.
+
+The decimals are not a precision policy: they sit far below any sensor, and a caller that wants sensor-level precision rounds the value itself. They follow two limits:
+
+- A `Double` holds exact integers only up to 2^53, so `value * 10^decimals` must stay below that limit for realistic values. The helper returns a larger value unchanged.
+- The rounding error of the stored value must not show in a getter. Feet and Fahrenheit therefore use 8 decimals while meters and kelvin use 9; with 9 decimals, `Temperature(fahrenheit: 100.1).fahrenheit` gives `100.099999999`.
+
+| Unit | Decimals |
+|------|----------|
+| Pa | 6 |
+| bar | 11 |
+| PSI, atm | 9 |
+| K, °C | 9 |
+| °F | 8 |
+| m | 9 |
+| ft | 8 |
+| m³ | 12 |
+| L, ft³ | 9 |
+| s, min, h | 9 |
+
 ## UDDF Specification Inconsistencies
 
 The UDDF specification contains a few internal inconsistencies where the prose, the HTML element pages, the XSD, and the examples disagree. When sources conflict, this library treats the [XSD](https://www.streit.cc/resources/UDDF/v3.2.3/schema/uddf_3.2.3.xsd) as authoritative (it is the only machine-validatable definition), with Subsurface's emitter as the practical tie-breaker for real-world interop.

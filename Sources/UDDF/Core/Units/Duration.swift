@@ -13,21 +13,21 @@ public struct Duration: Codable, Equatable, Hashable, Sendable {
     }
 
     public init(minutes: Double) {
-        self.seconds = minutes * 60
+        self.seconds = (minutes * 60).rounded(decimals: 9)
     }
 
     public init(hours: Double) {
-        self.seconds = hours * 3600
+        self.seconds = (hours * 3600).rounded(decimals: 9)
     }
 
     /// Duration in minutes
     public var minutes: Double {
-        seconds / 60
+        (seconds / 60).rounded(decimals: 9)
     }
 
     /// Duration in hours
     public var hours: Double {
-        seconds / 3600
+        (seconds / 3600).rounded(decimals: 9)
     }
 
     // MARK: - Codable

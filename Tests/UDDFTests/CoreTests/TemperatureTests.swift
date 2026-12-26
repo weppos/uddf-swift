@@ -26,6 +26,25 @@ final class TemperatureTests: XCTestCase {
         XCTAssertEqual(temperature.fahrenheit, 32.0)
     }
 
+    func testConversionRemovesFloatingPointNoise() {
+        XCTAssertEqual(Temperature(celsius: 32.7).kelvin, 305.85)
+        XCTAssertEqual(Temperature(kelvin: 305.85).celsius, 32.7)
+        XCTAssertEqual(Temperature(fahrenheit: 100.1).fahrenheit, 100.1)
+    }
+
+    func testZeroFahrenheitHasNoNegativeSign() {
+        XCTAssertEqual(Temperature(fahrenheit: 0).fahrenheit.sign, .plus)
+    }
+
+    func testShortDecimalsSurviveConversionBothWays() {
+        for tenths in -1_000...2_000 {
+            let value = Double(tenths) / 10
+
+            XCTAssertEqual(Temperature(celsius: value).celsius, value)
+            XCTAssertEqual(Temperature(fahrenheit: value).fahrenheit, value)
+        }
+    }
+
     func testComparable() {
         XCTAssertLessThan(Temperature(celsius: 10), Temperature(celsius: 20))
     }
@@ -36,5 +55,14 @@ final class TemperatureTests: XCTestCase {
         let decoded = try JSONDecoder().decode(Temperature.self, from: data)
 
         XCTAssertEqual(decoded.kelvin, temperature.kelvin)
+    }
+
+    func testNativeValueSurvivesRoundTripUnchanged() throws {
+        let value = 305.84999999999997
+        let original = Temperature(kelvin: value)
+        let decoded = try JSONDecoder().decode(Temperature.self, from: JSONEncoder().encode(original))
+
+        XCTAssertEqual(original.kelvin, value)
+        XCTAssertEqual(decoded.kelvin, value)
     }
 }

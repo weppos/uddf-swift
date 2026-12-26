@@ -7,7 +7,7 @@ final class VolumeTests: XCTestCase {
 
         XCTAssertEqual(volume.cubicMeters, 0.012)
         XCTAssertEqual(volume.liters, 12.0)
-        XCTAssertEqual(volume.cubicFeet, 0.4237766979319697)
+        XCTAssertEqual(volume.cubicFeet, 0.423776001)
     }
 
     func testCubicMetersInitializer() {
@@ -20,9 +20,23 @@ final class VolumeTests: XCTestCase {
     func testCubicFeetInitializer() {
         let volume = Volume(cubicFeet: 80)
 
-        XCTAssertEqual(volume.cubicMeters, 2.265344)
+        XCTAssertEqual(volume.cubicMeters, 2.26534772736)
         XCTAssertEqual(volume.cubicFeet, 80.0)
-        XCTAssertEqual(volume.liters, 2265.3439999999996)
+        XCTAssertEqual(volume.liters, 2265.34772736)
+    }
+
+    func testCubicFeetUseExactFootDefinition() {
+        XCTAssertEqual(Volume(cubicFeet: 1).cubicMeters, 0.028316846592)
+        XCTAssertEqual(Volume(cubicMeters: 0.028316846592).cubicFeet, 1.0)
+    }
+
+    func testShortDecimalsSurviveConversionBothWays() {
+        for tenths in 0...10_000 {
+            let value = Double(tenths) / 10
+
+            XCTAssertEqual(Volume(liters: value).liters, value)
+            XCTAssertEqual(Volume(cubicFeet: value).cubicFeet, value)
+        }
     }
 
     func testComparable() {
@@ -36,5 +50,14 @@ final class VolumeTests: XCTestCase {
 
         XCTAssertEqual(decoded.cubicMeters, volume.cubicMeters)
         XCTAssertEqual(decoded.liters, 12.0)
+    }
+
+    func testNativeValueSurvivesRoundTripUnchanged() throws {
+        let value = 0.012345678901234567
+        let original = Volume(cubicMeters: value)
+        let decoded = try JSONDecoder().decode(Volume.self, from: JSONEncoder().encode(original))
+
+        XCTAssertEqual(original.cubicMeters, value)
+        XCTAssertEqual(decoded.cubicMeters, value)
     }
 }

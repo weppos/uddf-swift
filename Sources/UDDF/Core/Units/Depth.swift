@@ -13,12 +13,13 @@ public struct Depth: Codable, Equatable, Hashable, Sendable {
     }
 
     public init(feet: Double) {
-        self.meters = feet / 3.28084
+        // 1 foot = 0.3048 meters
+        self.meters = (feet * 0.3048).rounded(decimals: 9)
     }
 
     /// Depth in feet
     public var feet: Double {
-        meters * 3.28084
+        (meters / 0.3048).rounded(decimals: 8)
     }
 
     // MARK: - Codable
