@@ -13,11 +13,11 @@ public struct Temperature: Codable, Equatable, Hashable, Sendable {
     }
 
     public init(celsius: Double) {
-        self.kelvin = (celsius + 273.15).rounded(decimals: 9)
+        self.kelvin = celsius + 273.15
     }
 
     public init(fahrenheit: Double) {
-        self.kelvin = ((fahrenheit - 32) * 5/9 + 273.15).rounded(decimals: 9)
+        self.kelvin = (fahrenheit - 32) * 5/9 + 273.15
     }
 
     /// Temperature in Celsius

@@ -24,14 +24,14 @@ public struct Volume: Codable, Equatable, Hashable, Sendable {
     /// - Parameter liters: Volume in liters (L)
     public init(liters: Double) {
         // 1 liter = 0.001 m³
-        self.cubicMeters = (liters / 1000).rounded(decimals: 12)
+        self.cubicMeters = liters / 1000
     }
 
     /// Creates a volume from cubic feet
     ///
     /// - Parameter cubicFeet: Volume in cubic feet (ft³)
     public init(cubicFeet: Double) {
-        self.cubicMeters = (cubicFeet * ConversionFactor.cubicMetersPerCubicFoot).rounded(decimals: 12)
+        self.cubicMeters = cubicFeet * ConversionFactor.cubicMetersPerCubicFoot
     }
 
     /// Volume in liters

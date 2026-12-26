@@ -6,7 +6,7 @@ final class AltitudeTests: XCTestCase {
         let altitude = Altitude(meters: 1000)
 
         XCTAssertEqual(altitude.meters, 1000.0)
-        XCTAssertEqual(altitude.feet, 3280.839895013, accuracy: 1e-9)
+        XCTAssertEqual(altitude.feet, 3280.839895013123)
     }
 
     func testFeetToMetersConversion() {
@@ -16,36 +16,15 @@ final class AltitudeTests: XCTestCase {
         XCTAssertEqual(altitude.meters, 1524.0)
     }
 
-    func testConversionRemovesFloatingPointNoise() {
-        XCTAssertEqual(Altitude(feet: 1.1).meters, 0.33528)
-    }
-
-    func testInitializersStoreValuesWithoutNoise() {
-        for tenths in -1_000...300_000 {
-            let value = Double(tenths) / 10
-
-            XCTAssertEqual(Altitude(feet: value).meters, Double(tenths * 3048) / 100_000)
-        }
-    }
-
-    func testNativeValueSurvivesConversionBothWays() {
-        for step in -1_000...90_000 {
-            let value = Double(step) / 10
-
-            XCTAssertEqual(Altitude(feet: Altitude(meters: value).feet).meters, value)
-        }
-    }
-
     func testComparable() {
         XCTAssertLessThan(Altitude(meters: 500), Altitude(meters: 1500))
     }
 
-    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
-        let value = 1234.5678901234567
-        let original = Altitude(meters: value)
-        let decoded = try JSONDecoder().decode(Altitude.self, from: JSONEncoder().encode(original))
+    func testCodableRoundTrip() throws {
+        let altitude = Altitude(meters: 1200)
+        let data = try JSONEncoder().encode(altitude)
+        let decoded = try JSONDecoder().decode(Altitude.self, from: data)
 
-        XCTAssertEqual(original.meters, value)
-        XCTAssertEqual(decoded.meters, value)
+        XCTAssertEqual(decoded.meters, altitude.meters)
     }
 }

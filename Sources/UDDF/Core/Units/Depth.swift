@@ -13,7 +13,7 @@ public struct Depth: Codable, Equatable, Hashable, Sendable {
     }
 
     public init(feet: Double) {
-        self.meters = (feet * ConversionFactor.metersPerFoot).rounded(decimals: 9)
+        self.meters = feet * ConversionFactor.metersPerFoot
     }
 
     /// Depth in feet

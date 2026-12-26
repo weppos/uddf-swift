@@ -41,15 +41,6 @@ Where the XSD marks such an attribute `use="required"` (`batterychargecondition/
 
 When XML is pretty-printed, XMLCoder may expose the intrinsic text as whitespace-padded fragments during decode. The shared `decodeTrimmedIntrinsicValue(forKey:)` helper ignores that formatting whitespace for the scalar content of these elements: numeric values (e.g. `<measuredpo2>`) and short token text (e.g. the `<alarm>` category). Genuinely free-form prose (for example `<para>` inside `<notes>`) does not route through this helper and keeps the parser's global `trimValueWhitespaces = false` behavior.
 
-## Unit Conversions
-
-Each unit type stores one `Double` in the UDDF unit (Pa, K, m, m³, s). Rounding happens in one place only: an initializer that converts from another unit rounds the value before it stores it, with the internal `Double.rounded(decimals:)` helper. This removes binary floating point noise such as `305.84999999999997` from stored and written values.
-
-- The native-unit initializers, decoding, and encoding never round, so parse and write stay lossless.
-- The getters never round. A value that is read in another unit and passed back therefore gives the stored value again. A getter can return noise, such as `32.700000000000045`, so the caller formats the value for display.
-
-The decimals (6 for Pa, 9 for K, m, and s, 12 for m³) are not a precision policy. They sit far below any sensor, and they keep `value * 10^decimals` below 2^53 for realistic values, because a `Double` holds exact integers only up to that limit. The helper returns a larger value unchanged. Cubic meters use 12 because one cubic foot has exactly 12 decimals.
-
 ## UDDF Specification Inconsistencies
 
 The UDDF specification contains a few internal inconsistencies where the prose, the HTML element pages, the XSD, and the examples disagree. When sources conflict, this library treats the [XSD](https://www.streit.cc/resources/UDDF/v3.2.3/schema/uddf_3.2.3.xsd) as authoritative (it is the only machine-validatable definition), with Subsurface's emitter as the practical tie-breaker for real-world interop.

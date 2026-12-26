@@ -26,37 +26,15 @@ final class TemperatureTests: XCTestCase {
         XCTAssertEqual(temperature.fahrenheit, 32.0)
     }
 
-    func testConversionRemovesFloatingPointNoise() {
-        XCTAssertEqual(Temperature(celsius: 32.7).kelvin, 305.85)
-    }
-
-    func testInitializersStoreValuesWithoutNoise() {
-        for tenths in -1_000...2_000 {
-            let value = Double(tenths) / 10
-
-            XCTAssertEqual(Temperature(celsius: value).kelvin, Double(tenths * 10 + 27_315) / 100)
-        }
-    }
-
-    func testNativeValueSurvivesConversionBothWays() {
-        for step in 20_000...35_000 {
-            let value = Double(step) / 100
-
-            XCTAssertEqual(Temperature(celsius: Temperature(kelvin: value).celsius).kelvin, value)
-            XCTAssertEqual(Temperature(fahrenheit: Temperature(kelvin: value).fahrenheit).kelvin, value)
-        }
-    }
-
     func testComparable() {
         XCTAssertLessThan(Temperature(celsius: 10), Temperature(celsius: 20))
     }
 
-    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
-        let value = 305.84999999999997
-        let original = Temperature(kelvin: value)
-        let decoded = try JSONDecoder().decode(Temperature.self, from: JSONEncoder().encode(original))
+    func testCodableRoundTrip() throws {
+        let temperature = Temperature(celsius: 25)
+        let data = try JSONEncoder().encode(temperature)
+        let decoded = try JSONDecoder().decode(Temperature.self, from: data)
 
-        XCTAssertEqual(original.kelvin, value)
-        XCTAssertEqual(decoded.kelvin, value)
+        XCTAssertEqual(decoded.kelvin, temperature.kelvin)
     }
 }

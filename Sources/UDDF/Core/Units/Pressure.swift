@@ -24,14 +24,14 @@ public struct Pressure: Codable, Equatable, Hashable, Sendable {
     /// - Parameter bar: Pressure in bar
     public init(bar: Double) {
         // 1 bar = 100,000 Pa
-        self.pascals = (bar * 100_000).rounded(decimals: 6)
+        self.pascals = bar * 100_000
     }
 
     /// Creates a pressure from PSI
     ///
     /// - Parameter psi: Pressure in pounds per square inch (PSI)
     public init(psi: Double) {
-        self.pascals = (psi * ConversionFactor.pascalsPerPSI).rounded(decimals: 6)
+        self.pascals = psi * ConversionFactor.pascalsPerPSI
     }
 
     /// Creates a pressure from atmospheres
@@ -39,7 +39,7 @@ public struct Pressure: Codable, Equatable, Hashable, Sendable {
     /// - Parameter atmospheres: Pressure in atmospheres (atm)
     public init(atmospheres: Double) {
         // 1 atm = 101,325 Pa
-        self.pascals = (atmospheres * 101_325).rounded(decimals: 6)
+        self.pascals = atmospheres * 101_325
     }
 
     /// Pressure in bar

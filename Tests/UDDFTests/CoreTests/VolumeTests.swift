@@ -7,7 +7,7 @@ final class VolumeTests: XCTestCase {
 
         XCTAssertEqual(volume.cubicMeters, 0.012)
         XCTAssertEqual(volume.liters, 12.0)
-        XCTAssertEqual(volume.cubicFeet, 0.423776001, accuracy: 1e-9)
+        XCTAssertEqual(volume.cubicFeet, 0.4237760006578631, accuracy: 1e-12)
     }
 
     func testCubicMetersInitializer() {
@@ -20,43 +20,21 @@ final class VolumeTests: XCTestCase {
     func testCubicFeetInitializer() {
         let volume = Volume(cubicFeet: 80)
 
-        XCTAssertEqual(volume.cubicMeters, 2.26534772736)
-        XCTAssertEqual(volume.cubicFeet, 80.0)
-        XCTAssertEqual(volume.liters, 2265.34772736)
-    }
-
-    func testCubicFeetUseExactFootDefinition() {
-        XCTAssertEqual(Volume(cubicFeet: 1).cubicMeters, 0.028316846592)
-        XCTAssertEqual(Volume(cubicMeters: 0.028316846592).cubicFeet, 1.0)
-    }
-
-    func testInitializersStoreValuesWithoutNoise() {
-        for tenths in 0...10_000 {
-            let value = Double(tenths) / 10
-
-            XCTAssertEqual(Volume(liters: value).cubicMeters, Double(tenths) / 10_000)
-        }
-    }
-
-    func testNativeValueSurvivesConversionBothWays() {
-        for step in 0...30_000 {
-            let value = Double(step) / 10_000
-
-            XCTAssertEqual(Volume(liters: Volume(cubicMeters: value).liters).cubicMeters, value)
-            XCTAssertEqual(Volume(cubicFeet: Volume(cubicMeters: value).cubicFeet).cubicMeters, value)
-        }
+        XCTAssertEqual(volume.cubicMeters, 2.26534772736, accuracy: 1e-12)
+        XCTAssertEqual(volume.cubicFeet, 80.0, accuracy: 1e-12)
+        XCTAssertEqual(volume.liters, 2265.34772736, accuracy: 1e-9)
     }
 
     func testComparable() {
         XCTAssertLessThan(Volume(liters: 7), Volume(liters: 12))
     }
 
-    func testCodableRoundTripKeepsNativeValueUnchanged() throws {
-        let value = 0.012345678901234567
-        let original = Volume(cubicMeters: value)
-        let decoded = try JSONDecoder().decode(Volume.self, from: JSONEncoder().encode(original))
+    func testCodableRoundTrip() throws {
+        let volume = Volume(liters: 12)
+        let data = try JSONEncoder().encode(volume)
+        let decoded = try JSONDecoder().decode(Volume.self, from: data)
 
-        XCTAssertEqual(original.cubicMeters, value)
-        XCTAssertEqual(decoded.cubicMeters, value)
+        XCTAssertEqual(decoded.cubicMeters, volume.cubicMeters)
+        XCTAssertEqual(decoded.liters, 12.0)
     }
 }

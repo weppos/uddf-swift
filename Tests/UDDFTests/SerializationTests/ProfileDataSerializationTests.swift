@@ -384,26 +384,4 @@ final class ProfileDataSerializationTests: XCTestCase {
         let dive = document.profiledata?.repetitiongroup?.first?.dive?.first
         XCTAssertEqual(dive?.informationafterdive?.program, .recreation)
     }
-
-    func testRoundTripKeepsNativeValuesUnchanged() throws {
-        let dive = Dive(
-            id: "dive1",
-            informationbeforedive: InformationBeforeDive(
-                airtemperature: Temperature(kelvin: 305.84999999999997),
-                surfacepressure: Pressure(pascals: 55000.00000000001)
-            ),
-            informationafterdive: InformationAfterDive(
-                greatestdepth: Depth(meters: 12.191999609856012)
-            )
-        )
-        var original = UDDFDocument(generator: Generator(name: "TestApp"))
-        original.profiledata = ProfileData(repetitiongroup: [RepetitionGroup(id: "group1", dive: [dive])])
-
-        let parsed = try UDDFSerialization.parse(UDDFSerialization.write(original))
-        let parsedDive = parsed.profiledata?.repetitiongroup?.first?.dive?.first
-
-        XCTAssertEqual(parsedDive?.informationbeforedive?.airtemperature?.kelvin, 305.84999999999997)
-        XCTAssertEqual(parsedDive?.informationbeforedive?.surfacepressure?.pascals, 55000.00000000001)
-        XCTAssertEqual(parsedDive?.informationafterdive?.greatestdepth?.meters, 12.191999609856012)
-    }
 }

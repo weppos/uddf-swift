@@ -1,4 +1,4 @@
-/// Exact factors between imperial units and UDDF units
+/// Factors derived from imperial unit definitions
 enum ConversionFactor {
     static let metersPerFoot = 0.3048
     static let cubicMetersPerCubicFoot = 0.028316846592

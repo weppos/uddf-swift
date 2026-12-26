@@ -13,11 +13,11 @@ public struct Duration: Codable, Equatable, Hashable, Sendable {
     }
 
     public init(minutes: Double) {
-        self.seconds = (minutes * 60).rounded(decimals: 9)
+        self.seconds = minutes * 60
     }
 
     public init(hours: Double) {
-        self.seconds = (hours * 3600).rounded(decimals: 9)
+        self.seconds = hours * 3600
     }
 
     /// Duration in minutes
