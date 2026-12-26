@@ -179,7 +179,7 @@ import UDDF
 // Depth
 let depth = Depth(meters: 18.0)
 print(depth.meters)  // 18.0
-print(depth.feet)    // 59.06 (automatic conversion)
+print(depth.feet)    // ≈ 59.06 (automatic conversion)
 
 let depthFromFeet = Depth(feet: 60.0)
 print(depthFromFeet.meters)  // 18.288
@@ -187,20 +187,43 @@ print(depthFromFeet.meters)  // 18.288
 // Temperature
 let temp = Temperature(kelvin: 300.0)
 print(temp.kelvin)      // 300.0
-print(temp.celsius)     // 26.85
-print(temp.fahrenheit)  // 80.33
+print(temp.celsius)     // ≈ 26.85
+print(temp.fahrenheit)  // ≈ 80.33
 
 // Pressure
 let pressure = Pressure(bar: 200.0)
 print(pressure.bar)    // 200.0
-print(pressure.psi)    // 2900.75
+print(pressure.psi)    // ≈ 2900.75
 
 // Duration
 let duration = Duration(seconds: 1500.0)
 print(duration.seconds)  // 1500.0
 print(duration.minutes)  // 25.0
-print(duration.hours)    // 0.417
+print(duration.hours)    // ≈ 0.417
 ```
+
+#### Precision
+
+Each unit type stores its value in the UDDF unit (meters, kelvin, pascals, cubic meters, seconds). Values in that unit are never rounded, so a parsed file keeps its exact values when you write it again.
+
+When you read a value in another unit, format or round it before you show it. The result of a conversion can carry floating point noise, so do not truncate it with `Int()`:
+
+```swift
+let tankPressure = Pressure(psi: 3000)
+print(tankPressure.psi)                 // 2999.999999999988
+print(Int(tankPressure.psi))            // 2999
+print(Int(tankPressure.psi.rounded()))  // 3000
+```
+
+When you write a value, round it to the precision of your source first. The library removes the noise of its own conversions, but it does not know how precise your data is:
+
+```swift
+let average = (18.3 + 18.4 + 18.6) / 3  // 18.433333333333334
+let averageDepth = Depth(meters: (average * 100).rounded() / 100)
+print(averageDepth.meters)  // 18.43
+```
+
+To compare two values, use the UDDF unit (for example, `depth.meters`) or allow a small tolerance.
 
 ## API Reference
 
