@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 - 2026-12-28
 
 ### Changed
 
 - Require XMLCoder 0.18.2 or later. Its native single-line pretty-printing of intrinsic-value elements (e.g. `<tankpressure ref="backgas">17000000.0</tankpressure>`) replaces the writer's previous output post-processing, which is now removed.
+
+### Fixed
+
+- Use exact, definition-based conversion factors for feet, cubic feet, and PSI. `Depth` and `Altitude` now share the same foot definition, so converted values differ slightly from previous releases. (#10)
 
 ## 0.12.0 - 2026-06-06
 
