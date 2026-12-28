@@ -21,7 +21,7 @@ This document describes the steps to release a new version of UDDF Swift.
 
 2. **Update CHANGELOG.md**
 
-   Move changes from `Unreleased` to a new release section following the [Common Changelog](https://common-changelog.org/) format (see [CONTRIBUTING.md](CONTRIBUTING.md) for details):
+   Move changes from `Unreleased` to a new release section following the [Common Changelog](https://common-changelog.org/) format:
 
    ```markdown
    ## X.Y.Z - YYYY-MM-DD
@@ -65,4 +65,4 @@ This document describes the steps to release a new version of UDDF Swift.
 
 ## Post-release
 
-- Verify the new version appears on [GitHub releases](https://github.com/weppos/uddf-swift/releases)
+- Verify the new version appears on [GitHub tags](https://github.com/weppos/uddf-swift/tags)
